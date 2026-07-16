@@ -1,0 +1,53 @@
+# Cursor Rules — Cricket Team Generator (MERN)
+
+You are working on a MERN app. Follow PROJECT_SPEC.md (repo root) as the source of truth for
+data models, API contracts, and the team-balancing algorithm. Do not invent alternate schemas
+or endpoints — check the spec first.
+
+## Stack (do not deviate without asking)
+- Backend: Node.js + Express + Mongoose + MongoDB
+- Auth: JWT in httpOnly cookie + bcrypt
+- Validation: zod
+- Frontend: React (Vite) + TailwindCSS + React Router + Zustand
+- PDF: pdfkit (backend-rendered)
+
+## Conventions
+- Folder structure:
+  ```
+  /server
+    /models
+    /routes
+    /controllers
+    /middleware
+    /utils        <- team balancing algorithm lives here, isolated & unit-testable
+  /client
+    /src/pages
+    /src/components
+    /src/store     <- zustand stores
+    /src/api       <- fetch wrapper functions per resource
+  ```
+- All Mongoose skill fields live under a `skills: { batting, bowling }` sub-object on Member,
+  not flat fields — see PROJECT_SPEC.md §7 (Extensibility).
+- Every Express route that touches company data must scope its query by `companyId` from the
+  authenticated JWT — never trust a companyId from the request body/params.
+- Team balancing logic must live in a pure function (`utils/generateTeams.js`) that takes an
+  array of player objects and returns `{ teamA, teamB }` — no DB calls inside it, so it stays
+  unit-testable. Route handlers call this function then persist the result.
+- Use zod schemas for all POST/PUT request bodies; reject with 400 on validation failure.
+- Passwords: bcrypt with cost factor 10+, never log or return passwordHash.
+- Error responses: consistent shape `{ error: string }`, correct HTTP status codes (400/401/403/404/500).
+
+## When implementing a feature
+1. Check PROJECT_SPEC.md for the relevant model/endpoint definitions first.
+2. Build backend route + controller + validation, then test it manually (curl/Postman) before
+   touching frontend.
+3. Build the frontend piece wired to the real endpoint — no mock data placeholders left behind.
+4. Do not silently change the team-balancing algorithm's approach (snake draft + local swap
+   optimization) — it's a deliberate design choice, not a stub to replace with `Math.random()`
+   sorting.
+
+## Do NOT
+- Do not use localStorage for auth tokens (httpOnly cookie only).
+- Do not add packages outside the locked stack without flagging it first.
+- Do not average battingSkill/bowlingSkill into a single "overall" number anywhere in the
+  balancing logic — see PROJECT_SPEC.md §5 for why.

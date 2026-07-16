@@ -1,0 +1,19 @@
+{
+  "name": "sl-match-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cricket Random Team Generator — multi-tenant company cricket match maker",
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"yarn --cwd server dev\" \"yarn --cwd client dev\"",
+    "dev:server": "yarn --cwd server dev",
+    "dev:client": "yarn --cwd client dev",
+    "install:all": "yarn && yarn --cwd server && yarn --cwd client",
+    "seed": "yarn --cwd server seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

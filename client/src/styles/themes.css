@@ -1,0 +1,67 @@
+/* Theme palettes — values live on --theme-* so Tailwind @theme can map cleanly */
+
+:root[data-theme='fresh-pitch'] {
+  --theme-bg: #eef3e4;
+  --theme-surface: #ffffff;
+  --theme-text: #1f2a1d;
+  --theme-text-muted: #5c6b57;
+  --theme-primary: #2f6b3a;
+  --theme-primary-contrast: #ffffff;
+  --theme-accent-a: #c0392b;
+  --theme-accent-b: #d4a94c;
+  --theme-border: #d8dfc9;
+}
+
+:root[data-theme='stadium-night'] {
+  --theme-bg: #0e1420;
+  --theme-surface: #171f2e;
+  --theme-text: #e8ecf1;
+  --theme-text-muted: #93a0b4;
+  --theme-primary: #f2c230;
+  --theme-primary-contrast: #0e1420;
+  --theme-accent-a: #4fa8e0;
+  --theme-accent-b: #e14f4f;
+  --theme-border: #263048;
+}
+
+:root[data-theme='scoreboard'] {
+  --theme-bg: #12120f;
+  --theme-surface: #1c1b16;
+  --theme-text: #f4efc9;
+  --theme-text-muted: #a69f72;
+  --theme-primary: #f2a900;
+  --theme-primary-contrast: #12120f;
+  --theme-accent-a: #3fa34d;
+  --theme-accent-b: #d33f3f;
+  --theme-border: #33321f;
+}
+
+:root[data-theme='test-whites'] {
+  --theme-bg: #fbfaf7;
+  --theme-surface: #ffffff;
+  --theme-text: #21201c;
+  --theme-text-muted: #726e63;
+  --theme-primary: #7a1e2b;
+  --theme-primary-contrast: #fbfaf7;
+  --theme-accent-a: #1f4e3d;
+  --theme-accent-b: #b8933e;
+  --theme-border: #e4e0d5;
+}
+
+:root {
+  --app-font-display: 'Roboto', sans-serif;
+  --app-font-body: 'Roboto', sans-serif;
+  --app-font-data: 'JetBrains Mono', monospace;
+  --app-radius-card: 10px;
+  --app-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
